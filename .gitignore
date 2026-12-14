@@ -1,0 +1,11 @@
+.DS_Store
+.artifacts/
+logs/
+*.tmp
+*.bak
+/rocket*.html
+/HWb3xvaasAAFvft.webp
+/oar2.jpg
+/TODO.md
+/scripts/
+

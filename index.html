@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluetooth Lab · Explore BLE and Classic Bluetooth</title>
+<meta name="description" content="Explore Bluetooth through interactive labs on advertising, connections, GATT, pairing and audio. Test your knowledge or try a real BLE device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ec'/%3E%3Cpath d='M32 8 L32 56 M32 8 L46 20 L18 44 M32 56 L46 44 L18 20' stroke='%231d2733' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/content.css">
+<link rel="stylesheet" href="css/overlays.css">
+</head>
+<body>
+<div id="bg-canvas-wrap"><canvas id="bg-canvas"></canvas></div>
+
+<!-- ══════════ BOOT ══════════ -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-figure">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="bf-ring"/>
+        <circle cx="60" cy="60" r="38" class="bf-dash"/>
+        <path d="M60 26 V94 M60 26 L78 41 L42 79 M60 94 L78 79 L42 41" class="bf-mark"/>
+      </svg>
+      <span class="boot-sweep"></span>
+    </div>
+    <div class="boot-title">Bluetooth Lab</div>
+    <div class="boot-sub" id="boot-sub">Powering up the lab…</div>
+    <div class="boot-log" id="boot-log"></div>
+    <button class="boot-skip" id="boot-skip">Skip self-test →</button>
+  </div>
+</div>
+
+<!-- ══════════ HUD ══════════ -->
+<div id="read-progress"><i></i></div>
+<header id="hud">
+  <div class="hud-brand">
+    <div class="brand-rune">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 V88 M50 12 L74 30 L26 70 M50 88 L74 70 L26 30" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">Bluetooth Lab</div>
+      <div class="brand-tag">BLE × Classic · Interactive labs</div>
+    </div>
+  </div>
+
+  <div class="hud-stats">
+    <div class="stat level-stat" id="stat-level" title="Level and experience">
+      <span class="stat-icon" id="level-icon">◇</span>
+      <div class="stat-body">
+        <div class="stat-line"><b id="level-num">Lv.1</b><span id="level-name">Rookie</span></div>
+        <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+      </div>
+      <span class="xp-text" id="xp-text">0 XP</span>
+    </div>
+    <div class="stat combo-stat" id="stat-combo" title="Consecutive correct answers">
+      <span class="stat-icon">🔥</span>
+      <div class="stat-body"><div class="stat-line"><b id="combo-num">x0</b><span>Streak</span></div></div>
+    </div>
+    <button class="hud-btn" id="btn-exam" title="Test yourself with random questions">
+      <span class="hud-btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 17a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 14h9"/></svg></span><span class="hud-btn-label">Quiz</span>
+    </button>
+    <a class="hud-btn lang-switch" href="zh.html" lang="zh-CN" title="切换到中文">中文</a>
+    <div class="hud-tools">
+      <button class="hud-tool" id="btn-badges" title="Badges">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.2 13.4 7 21l5-2.6L17 21l-1.2-7.6"/></svg>
+        <span class="badge-count" id="badge-count">0</span>
+      </button>
+      <button class="hud-tool" id="btn-real" title="Try a real BLE device in a supported browser">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 15 9M8.5 8.5 6 11a3.5 3.5 0 0 0 5 5l2.5-2.5M15.5 15.5 18 13a3.5 3.5 0 0 0-5-5l-2.5 2.5"/></svg>
+      </button>
+      <button class="hud-tool" id="btn-sound" title="Toggle sound">
+        <span id="sound-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+      </button>
+      <button class="hud-tool" id="btn-reset" title="Reset progress">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app">
+  <aside id="sidebar">
+    <div class="side-head">
+      <div class="side-title">10 labs</div>
+      <div class="side-progress"><span id="overall-pct">0%</span><span class="side-progress-label">complete</span></div>
+    </div>
+    <div class="side-progress-track"><div class="side-progress-fill" id="overall-fill"></div></div>
+    <button class="side-campaign" id="btn-campaign">
+      <span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span>
+      <span>Overview</span>
+    </button>
+    <nav id="chapter-nav" aria-label="Chapters"></nav>
+  </aside>
+
+  <main id="stage">
+    <section id="chapter-view" class="chapter-view" aria-live="polite"></section>
+    <footer id="stage-footer">
+      <button class="btn ghost" id="btn-prev">← Previous</button>
+      <div class="stage-footer-mid" id="footer-mid"></div>
+      <button class="btn primary" id="btn-next">Next →</button>
+    </footer>
+  </main>
+</div>
+
+<!-- ══════════ OVERLAYS ══════════ -->
+<div id="toast-layer" aria-live="polite"></div>
+<canvas id="fx-canvas"></canvas>
+
+<!-- badges -->
+<div class="modal" id="badge-modal" hidden>
+  <div class="modal-backdrop" data-close="badge-modal"></div>
+  <div class="modal-card">
+    <div class="modal-head"><h2>Badges</h2><button class="modal-x" data-close="badge-modal">✕</button></div>
+    <p class="modal-sub">Unlock badges in labs and quizzes. Your browser saves them locally.</p>
+    <div id="badge-grid" class="badge-grid"></div>
+  </div>
+</div>
+
+<!-- exam -->
+<div class="modal" id="exam-modal" hidden>
+  <div class="modal-backdrop" data-close="exam-modal"></div>
+  <div class="modal-card wide" id="exam-card">
+    <div class="modal-head"><h2>Knowledge check</h2><button class="modal-x" data-close="exam-modal">✕</button></div>
+    <div id="exam-body"></div>
+  </div>
+</div>
+
+<!-- real device -->
+<div class="modal" id="real-modal" hidden>
+  <div class="modal-backdrop" data-close="real-modal"></div>
+  <div class="modal-card">
+    <div class="modal-head"><h2>Real device lab</h2><button class="modal-x" data-close="real-modal">✕</button></div>
+    <div class="modal-sub real-note">This lab uses Web Bluetooth to connect to a real device. Use a compatible browser such as Chrome or Edge on  <b>https</b>  or  <b>localhost</b> . Your data stays on this device.</div>
+    <div id="real-body"></div>
+  </div>
+</div>
+
+<!-- reset -->
+<div class="modal" id="reset-modal" hidden>
+  <div class="modal-backdrop" data-close="reset-modal"></div>
+  <div class="modal-card small">
+    <div class="modal-head"><h2>Start over?</h2><button class="modal-x" data-close="reset-modal">✕</button></div>
+    <p class="modal-sub">This permanently clears your XP, streak, badges and chapter progress.</p>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="reset-modal">Cancel</button>
+      <button class="btn danger" id="confirm-reset">Clear progress</button>
+    </div>
+  </div>
+</div>
+
+<!-- level up -->
+<div id="levelup" hidden>
+  <div class="levelup-card">
+    <div class="levelup-stamp">LEVEL UP</div>
+    <div class="levelup-level" id="levelup-level">Lv.2</div>
+    <div class="levelup-name" id="levelup-name">Apprentice</div>
+    <div class="levelup-line"></div>
+    <p>Your Bluetooth skills are getting stronger.</p>
+    <button class="btn primary" id="levelup-close">Keep exploring</button>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/campaign.js"></script>
+<script src="js/ch01_radio.js"></script>
+<script src="js/ch02_stack.js"></script>
+<script src="js/ch03_adv.js"></script>
+<script src="js/ch04_conn.js"></script>
+<script src="js/ch05_hopping.js"></script>
+<script src="js/ch06_gatt.js"></script>
+<script src="js/ch07_security.js"></script>
+<script src="js/ch08_classic.js"></script>
+<script src="js/ch09_profiles.js"></script>
+<script src="js/ear-lab.js"></script>
+<script src="js/ch10_boss.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/real.js"></script>
+<script>BTQuest.boot();</script>
+</body>
+</html>

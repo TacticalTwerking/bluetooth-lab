@@ -130,7 +130,7 @@
             <div class="stack-col" style="margin-bottom:0">
               <div class="stack-cap">${localize("BLE · Application", "BLE · 应用层")}</div>
               <div class="pf-layer" style="background:var(--teal-soft);border-left-color:var(--teal)">HRS · BMS · ANCS</div>
-              <div class="pf-layer" style="background:var(--teal-soft);border-left-color:var(--teal)">HOGP（HID over GATT）</div>
+              <div class="pf-layer" style="background:var(--teal-soft);border-left-color:var(--teal)">HOGP (HID over GATT)</div>
               <div class="pf-layer" style="background:var(--indigo-soft);border-left-color:var(--indigo)">GATT / ATT</div>
               <div class="pf-layer">SMP · L2CAP</div>
               <div class="stack-cap" style="border-top:1px solid var(--rule)">Link Layer</div>
@@ -302,7 +302,7 @@
           update();
         } else {
           const p = PAIRS.find(x => x.k === picked);
-          tip.innerHTML = `${localize("Try again · ", "不对 ·")} <b>${p.name}</b> ${localize(" has a different role (", "不负责这件事（")}${p.hint}）`;
+          tip.innerHTML = `${localize("Try again · ", "不对 ·")} <b>${p.name}</b> ${localize(" has a different role (", "不负责这件事（")}${p.hint})`;
           Q.sfx.wrong();
           b.classList.add('shake');
           setTimeout(() => b.classList.remove('shake'), 400);

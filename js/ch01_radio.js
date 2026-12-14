@@ -164,7 +164,7 @@
             <div class="lab-note">
               <div class="ln-head"><span class="ln-dot"></span><span>${localize("Reading the plot", "读图顺序")}</span></div>
               <div class="ln-body">
-                ${localize("The top row shows the bits. The carrier in the middle uses a higher frequency for ", "上面是理想比特（方波），中间是实际发射的 GFSK 载波——频率高一点表示")} <b>1</b>${localize(" and a lower one for ", "，低一点表示")} <b>0</b>；
+                ${localize("The top row shows the bits. The carrier in the middle uses a higher frequency for ", "上面是理想比特（方波），中间是实际发射的 GFSK 载波——频率高一点表示")} <b>1</b>${localize(" and a lower one for ", "，低一点表示")} <b>0</b>.
                 ${localize("The red trace shows instantaneous frequency. Gaussian filtering rounds the transitions.", "下面的红线是“平滑后”的瞬时频率：因为高斯滤波，它不会瞬间跳变，而是在边界处圆滑过渡。")}
                 ${localize("This limits interference on nearby channels.", "这正是蓝牙频谱干净、邻道干扰小的原因。")}
               </div>
@@ -283,14 +283,14 @@
       if (adv) {
         const flank = k === 37 ? localize("Lower edge (2402 MHz)", "频段下沿（2402 MHz）") : k === 39 ? localize("Upper edge (2480 MHz)", "频段上沿（2480 MHz）") : localize("Between bands (2426 MHz)", "频段中部（2426 MHz）");
         expBody.innerHTML =
-          `<b>${localize("Position", "位置")}</b>：${flank}${localize(". These frequencies avoid common Wi-Fi centers.", "。3 条广播信道嵌进了 Wi-Fi 1/6/11 的缝隙里。")}<br>` +
+          `<b>${localize("Position", "位置")}</b> · ${flank}${localize(". These frequencies avoid common Wi-Fi centers.", "。3 条广播信道嵌进了 Wi-Fi 1/6/11 的缝隙里。")}<br>` +
           `<b>${localize("Role", "作用")}</b>${localize(" · Scanners listen here to discover devices.", "：扫描器只监听这三条，设备靠它们被“看见”。")}<br>` +
-          `<b>${localize("Now", "此刻")}</b>：${jam ? localize("<span class=\"bad\">Wi-Fi overlap</span>. Other channels may still carry the advertisement.", "<span class=\"bad\">处于 Wi-Fi 干扰区</span>，这个信道上的广播可能被淹没——但另外两条还能兜底。") : localize("<span class=\"good\">Clear</span>. Scanners can hear advertisements.", "<span class=\"good\">干净可用</span>，广播能被正常收到。")}`;
+          `<b>${localize("Now", "此刻")}</b> · ${jam ? localize("<span class=\"bad\">Wi-Fi overlap</span>. Other channels may still carry the advertisement.", "<span class=\"bad\">处于 Wi-Fi 干扰区</span>，这个信道上的广播可能被淹没——但另外两条还能兜底。") : localize("<span class=\"good\">Clear</span>. Scanners can hear advertisements.", "<span class=\"good\">干净可用</span>，广播能被正常收到。")}`;
       } else {
         expBody.innerHTML =
           `<b>${localize("ID", "编号")}</b>${localize(" · One of 37 data channels (0–36) used for hopping after connection.", "：它是 37 条数据信道之一（0–36），只在连接建立后参与跳频。")}<br>` +
-          `<b>${localize("Frequency", "频率")}</b>：f = 2402 + 2×${k} = ${f} MHz。<br>` +
-          `<b>${localize("Now", "此刻")}</b>：${jam ? localize("<span class=\"bad\">Interference</span>. The link layer can exclude this channel.", "<span class=\"bad\">被干扰覆盖</span>——链路层会把它从信道图剔除，避开不用。") : localize("<span class=\"good\">Available for hopping</span>. The sequence can select it.", "<span class=\"good\">可用于跳频</span>，会在跳频序列里被选中。")}`;
+          `<b>${localize("Frequency", "频率")}</b> · f = 2402 + 2×${k} = ${f} MHz.<br>` +
+          `<b>${localize("Now", "此刻")}</b> · ${jam ? localize("<span class=\"bad\">Interference</span>. The link layer can exclude this channel.", "<span class=\"bad\">被干扰覆盖</span>——链路层会把它从信道图剔除，避开不用。") : localize("<span class=\"good\">Available for hopping</span>. The sequence can select it.", "<span class=\"good\">可用于跳频</span>，会在跳频序列里被选中。")}`;
       }
     }
 

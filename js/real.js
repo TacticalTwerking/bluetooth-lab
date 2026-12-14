@@ -25,7 +25,7 @@
     const secure = window.isSecureContext;
     return `<div class="real-lab">
       <div class="real-support no"><span class="rs-dot"></span>
-        ${localize("Web Bluetooth is unavailable", "当前浏览器不支持 Web Bluetooth")}${secure ? '' : localize(". This page also needs HTTPS or localhost", "，且页面不在 https / localhost 下")}。
+        ${localize("Web Bluetooth is unavailable", "当前浏览器不支持 Web Bluetooth")}${secure ? '' : localize(". This page also needs HTTPS or localhost", "，且页面不在 https / localhost 下")}${localize('.', '。')}
       </div>
       <div class="modal-sub">${localize("Open this page in ", "请使用")} <b>Chrome / Edge</b> ${localize(" or another supported browser using ", "等 Chromium 内核浏览器，并在")} <b>https</b> ${localize(" or ", "或")} <b>localhost</b> ${localize(".", "下打开本页。（Firefox、Safari 目前默认不支持。）")}</div>
     </div>`;

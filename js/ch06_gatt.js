@@ -146,7 +146,7 @@
           <p>${localize("The default ATT MTU is ", "ATT 的默认 MTU 是")} <strong>${localize("23 bytes", "23 字节")}</strong>${localize(". A notification uses three bytes of overhead and leaves 20 for data. With ", "（其中 ATT 头占 3 字节，可用载荷 20 字节）。通过")} <code>ATT_EXCHANGE_MTU_REQ/RSP</code> ${localize(", peers can negotiate up to 517 bytes, subject to their capabilities.", "可以协商到最多 517 字节（实际受链路层 PDU 与 L2CAP 长度限制）。")}</p>
           <p style="margin-top:10px">${localize("A larger MTU reduces relative overhead but requires more memory.", "MTU 越大，单次读写搬运的有效数据越多、开销比例越低，但内存占用也更高。很多设备停在 23，白白浪费了吞吐。")}</p>
         </div>
-        <div class="calc"><b>${localize("Drag the MTU slider", "拖一下上面的 MTU 滑块")}</b> ${localize("· Watch the notification payload limit. An MTU of 23 gives ", "· 看下方读到的载荷上限随之变化。23 B 的 MTU 意味着每次 Read 只有")} <b>20 B</b> ${localize(" of data. At 247 it reaches ", "有效载荷；247 B 时则有")} <b>244 B</b>。</div>
+        <div class="calc"><b>${localize("Drag the MTU slider", "拖一下上面的 MTU 滑块")}</b> ${localize("· Watch the notification payload limit. An MTU of 23 gives ", "· 看下方读到的载荷上限随之变化。23 B 的 MTU 意味着每次 Read 只有")} <b>20 B</b> ${localize(" of data. At 247 it reaches ", "有效载荷；247 B 时则有")} <b>244 B</b>${localize('.', '。')}</div>
         <div class="formula">${localize("Notification MTU = 3 header bytes + payload → 23 B leaves 20 B", "ATT_MTU = 3（ATT 头）+ 有效载荷  →  默认 23 B ⇒ 20 B")}</div>
       </div>
 
@@ -159,7 +159,7 @@
         <div class="block-body">
           <p>${localize("Many standard services use ", "标准服务与特征是")} <strong>${localize("16-bit UUIDs", "16 位 UUID")}</strong>${localize(" assigned by the Bluetooth SIG, such as 0x180D for heart rate. Custom services use ", "（如心率 0x180D），它们都由蓝牙 SIG 分配。厂商自定义的则是")} <strong>${localize("128-bit UUIDs", "128 位 UUID")}</strong>${localize(" such as ", "，形如")} <code>xxxxxxxx-0000-1000-8000-00805F9B34FB</code> ${localize(" to identify them uniquely.", "派生形式，保证全球唯一。")}</p>
         </div>
-        <div class="infobox"><b>${localize("Conversion", "换算技巧")}</b> ${localize("· Expand a 16-bit UUID using the Bluetooth base UUID, ", "· 任何 16 位 UUID 都能展开成 128 位：")}<code>0000XXXX-0000-1000-8000-00805F9B34FB</code>${localize(". For heart rate measurement (0x2A37) the full UUID is ", "。所以 0x2A37 的心率特征完整 UUID 是")} <code>00002A37-0000-1000-8000-00805F9B34FB</code>。</div>
+        <div class="infobox"><b>${localize("Conversion", "换算技巧")}</b> ${localize("· Expand a 16-bit UUID using the Bluetooth base UUID, ", "· 任何 16 位 UUID 都能展开成 128 位：")}<code>0000XXXX-0000-1000-8000-00805F9B34FB</code>${localize(". For heart rate measurement (0x2A37) the full UUID is ", "。所以 0x2A37 的心率特征完整 UUID 是")} <code>00002A37-0000-1000-8000-00805F9B34FB</code>${localize('.', '。')}</div>
       </div>
     `,
     quizzes: [
@@ -339,7 +339,7 @@
       st.mtu = +sMtu.value;
       vMtu.textContent = st.mtu + ' B';
       Q.sfx.tick();
-      log(`ATT_EXCHANGE_MTU_REQ/RSP → ${st.mtu} ${localize("B (payload ", "B（有效载荷")} ${payload()} B）`, 'info');
+      log(`ATT_EXCHANGE_MTU_REQ/RSP → ${st.mtu} ${localize("B (payload ", "B（有效载荷")} ${payload()} ${localize("B)", "B）")}`, 'info');
       updateReadout();
     });
 

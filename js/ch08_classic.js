@@ -31,7 +31,7 @@
           <div class="block-sub">${localize("Dual-mode chips support both", "两者可以共存于同一颗双模芯片")}</div></div>
         </div>
         <div class="block-body">
-          <p>${localize("Classic and BLE are ", "很多人以为 BLE 是“新版经典蓝牙”，其实两者是")}<strong>${localize("parallel protocols", "并行的两套协议")}</strong>${localize(". Phones and laptops can run both. Classic supports ", "。双模芯片（手机、笔记本、耳机）同时支持二者。经典蓝牙强调")}<em>${localize("sustained streams and voice", "持续吞吐与语音")}</em>${localize(" while BLE emphasizes ", "，BLE 强调")}<em>${localize("low power and short exchanges", "低功耗与短包")}</em>。</p>
+          <p>${localize("Classic and BLE are ", "很多人以为 BLE 是“新版经典蓝牙”，其实两者是")}<strong>${localize("parallel protocols", "并行的两套协议")}</strong>${localize(". Phones and laptops can run both. Classic supports ", "。双模芯片（手机、笔记本、耳机）同时支持二者。经典蓝牙强调")}<em>${localize("sustained streams and voice", "持续吞吐与语音")}</em>${localize(" while BLE emphasizes ", "，BLE 强调")}<em>${localize("low power and short exchanges", "低功耗与短包")}</em>${localize('.', '。')}</p>
         </div>
         <div class="pkt-table" style="display:table;width:100%">
           <table class="pkt-table">

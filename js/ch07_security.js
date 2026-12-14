@@ -235,7 +235,7 @@
         return;
       }
       const s = STEPS[step];
-      expTitle.textContent = `${localize("Question ", "第")} ${step + 1} ${localize(" steps · ", "步 ·")} ${s.t}`;
+      expTitle.textContent = `${localize("Step ", "第")} ${step + 1} ${localize(" · ", "步 · ")} ${s.t}`;
       expBody.innerHTML = DETAIL[step];
       Q.log(logEl, `$ ${s.t}`, step === STEPS.length - 1 ? 'ok' : 'info');
     }

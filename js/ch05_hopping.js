@@ -80,7 +80,7 @@
           <div class="block-sub">${localize("Primary advertising channels 37–39 stay out of the hop sequence", "37 / 38 / 39 是广播专用，不参与连接跳频")}</div></div>
         </div>
         <div class="block-body">
-          <p>${localize("Of the 40 BLE channels, ", "BLE 的 40 个信道里，索引")} <strong>0–36</strong> ${localize(" carry data and ", "是数据信道，")}<strong>37–39</strong> ${localize(" carry primary advertisements. The frequency plot here uses a simplified grid of ", "是广播信道。连接后只使用数据信道，且频率映射依旧是")} <code>f = 2402 + 2k</code> MHz。</p>
+          <p>${localize("Of the 40 BLE channels, ", "BLE 的 40 个信道里，索引")} <strong>0–36</strong> ${localize(" carry data and ", "是数据信道，")}<strong>37–39</strong> ${localize(" carry primary advertisements. The frequency plot here uses a simplified grid of ", "是广播信道。连接后只使用数据信道，且频率映射依旧是")} <code>f = 2402 + 2k</code> MHz${localize('.', '。')}</p>
         </div>
         <div class="fact-strip">
           <div><div class="fact-k">${localize("Data channel", "数据信道")}</div><div class="fact-v">37 <small>${localize(" channels", "条")}</small></div></div>
@@ -98,7 +98,7 @@
             <canvas id="cv-hop" class="lab-canvas"></canvas>
             <div class="ctl-row">
               <span class="ctl-label">${localize("Algorithm", "算法")}</span>
-              <div class="ctl-group" id="grp-algo"><button data-a="csa2" class="on">CSA#2（BLE 5）</button><button data-a="csa1">${localize("CSA #1 (legacy)", "CSA#1（旧）")}</button></div>
+              <div class="ctl-group" id="grp-algo"><button data-a="csa2" class="on">CSA#2 (BLE 5)</button><button data-a="csa1">${localize("CSA #1 (legacy)", "CSA#1（旧）")}</button></div>
               <span class="ctl-label">Hop</span>
               <div class="ctl-group" id="grp-hop"><button data-h="5" class="on">5</button><button data-h="9">9</button><button data-h="13">13</button></div>
             </div>

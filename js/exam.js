@@ -58,7 +58,7 @@
     return `<div class="exam-wrap">
       <div class="exam-intro">
         <h3>${localize("How well do you know Bluetooth?", "检验你的蓝牙直觉")}</h3>
-        <p>${localize("Questions are drawn from a pool of ", "从当前")} ${total} ${localize(". Review missed questions after the quiz. Personal best · ", "道题库中随机抽题。答错不扣分，但会记录错题供你回顾。最佳成绩：")}<b>${best}%</b>。</p>
+        <p>${localize("Questions are drawn from a pool of ", "从当前")} ${total} ${localize(". Review missed questions after the quiz. Personal best · ", "道题库中随机抽题。答错不扣分，但会记录错题供你回顾。最佳成绩：")}<b>${best}%</b>${localize('.', '。')}</p>
       </div>
       <div class="exam-modes">
         ${Object.entries(MODES).map(([k, m]) => `
@@ -169,7 +169,7 @@
 
     const feedback = document.createElement('div');
     feedback.className = 'exam-feedback ' + (ok ? 'ok' : 'no');
-    feedback.innerHTML = `<b>${ok ? localize("✓ Correct. ", "✓ 正确。") : localize("× Correct answer ·  ", "× 正确答案是 ") + 'ABCD'[q.answer] + '。'}</b> ${q.explain}`;
+    feedback.innerHTML = `<b>${ok ? localize("✓ Correct. ", "✓ 正确。") : localize("× Correct answer ·  ", "× 正确答案是 ") + 'ABCD'[q.answer] + localize('.', '。')}</b> ${q.explain}`;
     Q.$$('.exam-opts', body)[0].after(feedback);
 
     const foot = $('.exam-foot', body);

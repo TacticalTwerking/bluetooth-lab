@@ -213,3 +213,8 @@ html[lang=en] .ch-hero-top{flex-wrap:wrap}
   .ch-hero-top{gap:6px;flex-wrap:wrap}
   .ch-hero-top .ch-kicker,.ch-hero-top .ch-xp{font-size:12px;letter-spacing:normal}
 }
+#stage-footer[hidden]{display:none}
+@media(max-width:540px){
+  #stage-footer{flex-wrap:wrap}
+  #stage-footer .btn{height:auto;min-height:44px;white-space:normal;flex:1 1 120px;padding:8px}
+}

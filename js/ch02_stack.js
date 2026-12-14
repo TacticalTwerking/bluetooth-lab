@@ -17,7 +17,7 @@
     { key: 'sm',    name: 'SMP',              cn: localize("Security Manager Protocol", "安全管理协议"), idx: 'B', cls: '',
       en: 'SECURITY MANAGER PROTOCOL',
       what: localize("Manages pairing and key distribution on a dedicated L2CAP channel.", "负责配对、密钥生成与分发。它跑在 L2CAP 的固定信道上，不占用 GATT。"),
-      do: [localize("Pairing Request and Response", "配对流程（Pairing Request/Response）"), 'LE Secure Connections（P-256 ECDH）', localize("Manage LTK, IRK and CSRK for secure communication", "生成 LTK / IRK / CSRK，加密连接")],
+      do: [localize("Pairing Request and Response", "配对流程（Pairing Request/Response）"), 'LE Secure Connections (P-256 ECDH)', localize("Manage LTK, IRK and CSRK for secure communication", "生成 LTK / IRK / CSRK，加密连接")],
       summary: localize("Fixed L2CAP CID 0x0006", "固定 L2CAP CID 0x0006"),
       ex: localize("SMP can trigger the pairing dialog when you first connect a BLE device.", "第一次连耳机时弹出的“配对请求”就来自 SMP。") },
     { key: 'att',   name: 'GATT / ATT',       cn: localize("Attribute Protocol", "属性协议"), idx: 'C', cls: '',
@@ -116,7 +116,7 @@
           <div class="block-sub">${localize("Generic Access Profile", "Generic Access Profile：负责“可见与可连”")}</div></div>
         </div>
         <div class="block-body">
-          <p><strong>GAP（Generic Access Profile）</strong>${localize(" defines ", "不是一条数据通道，而是一套")}<em>${localize("device behavior", "行为规范")}</em>${localize(", including advertising, discovery, connections, names and appearance. It works alongside GATT on the host.", "：设备何时广播、怎么被发现、如何连接、用什么名称与外观。它横跨广播与连接全过程，因此通常与 Host 的 GATT 并列出现在应用侧。")}</p>
+          <p><strong>GAP (Generic Access Profile)</strong>${localize(" defines ", "不是一条数据通道，而是一套")}<em>${localize("device behavior", "行为规范")}</em>${localize(", including advertising, discovery, connections, names and appearance. It works alongside GATT on the host.", "：设备何时广播、怎么被发现、如何连接、用什么名称与外观。它横跨广播与连接全过程，因此通常与 Host 的 GATT 并列出现在应用侧。")}</p>
           <p style="margin-top:10px">${localize("Remember the distinction. ", "记住一个对照：")}<strong>${localize("GAP handles discovery and connection. GATT describes the data you can access.", "GAP 管“找不找得到、连不连得上”，GATT 管“连上以后数据长什么样”。")}</strong></p>
         </div>
         <div class="two-col">
@@ -132,7 +132,7 @@
           <div class="block-sub">${localize("Classic supports streams and voice", "Classic 的栈更像电话网络")}</div></div>
         </div>
         <div class="block-body">
-          <p>${localize("Classic (BR/EDR) uses the ", "经典蓝牙（BR/EDR）的链路层叫")} <strong>Baseband</strong>${localize(" with LMP, L2CAP, RFCOMM, SDP and OBEX above it. Classic can use ", "，上面是 LMP（链路管理）、L2CAP、RFCOMM、SDP、OBEX 等。它没有 GATT/ATT，用")} <strong>RFCOMM</strong> ${localize(" for serial ports and ", "模拟串口、用")} <strong>SDP</strong> ${localize(" for service discovery. BLE aims to ", "描述服务。BLE 之所以另起炉灶，正是因为要")}<em>${localize("minimize radio wake time", "把每一层的唤醒时间压到最短")}</em>。</p>
+          <p>${localize("Classic (BR/EDR) uses the ", "经典蓝牙（BR/EDR）的链路层叫")} <strong>Baseband</strong>${localize(" with LMP, L2CAP, RFCOMM, SDP and OBEX above it. Classic can use ", "，上面是 LMP（链路管理）、L2CAP、RFCOMM、SDP、OBEX 等。它没有 GATT/ATT，用")} <strong>RFCOMM</strong> ${localize(" for serial ports and ", "模拟串口、用")} <strong>SDP</strong> ${localize(" for service discovery. BLE aims to ", "描述服务。BLE 之所以另起炉灶，正是因为要")}<em>${localize("minimize radio wake time", "把每一层的唤醒时间压到最短")}</em>${localize('.', '。')}</p>
         </div>
         <div class="mini-grid">
           <div class="mini-card"><div class="mini-k">${localize("BLE data model", "BLE 数据模型")}</div><div class="mini-v">GATT / ATT</div><div class="mini-k" style="margin-top:6px">${localize("Attribute database", "基于属性数据库")}</div></div>
@@ -173,7 +173,7 @@
         q: localize("Which component defines how a device advertises and accepts connections?", "“设备何时广播、怎么被发现、能否被连接”属于哪一部分的职责？"),
         opts: ['GATT', 'SMP', 'GAP', 'L2CAP'],
         answer: 2,
-        explain: localize("GAP defines discovery and connection behavior. GATT describes the data model.", "GAP（Generic Access Profile）规定发现与连接行为；GATT 只规定连接后的数据模型。")
+        explain: localize("GAP defines discovery and connection behavior. GATT describes the data model.", "GAP (Generic Access Profile)规定发现与连接行为；GATT 只规定连接后的数据模型。")
       },
       {
         tag: localize("CHECKPOINT · Encapsulation", "CHECKPOINT · 封装顺序"),

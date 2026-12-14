@@ -81,7 +81,7 @@
           <div class="block-sub">Connection Event · Anchor Point</div></div>
         </div>
         <div class="block-body">
-          <p>${localize("At each interval the central transmits at the ", "连接后，Central 在每个连接间隔的")} <strong>${localize("anchor point", "锚点（Anchor Point）")}</strong> ${localize(". The peripheral replies and both sides may exchange more packets. Between events the radio can ", "先发一包，Peripheral 收到后回一包，双方可以继续来回，直到本次事件结束。事件结束到下一个间隔之间，射频")}<em>${localize("sleep", "完全休眠")}</em>。</p>
+          <p>${localize("At each interval the central transmits at the ", "连接后，Central 在每个连接间隔的")} <strong>${localize("anchor point", "锚点（Anchor Point）")}</strong> ${localize(". The peripheral replies and both sides may exchange more packets. Between events the radio can ", "先发一包，Peripheral 收到后回一包，双方可以继续来回，直到本次事件结束。事件结束到下一个间隔之间，射频")}<em>${localize("sleep", "完全休眠")}</em>${localize('.', '。')}</p>
           <p style="margin-top:10px">${localize("BLE saves power by ", "这就是 BLE 省电的根源：")}<strong>${localize("waking briefly at agreed times.", "不是一直开着，而是按约好的时间短暂醒来。")}</strong></p>
         </div>
         <div class="formula">${localize("An event lasts a few milliseconds. The radio can then ", "一次连接事件 ≈ 束~ 几毫秒，其余时间")} <b>Sleep</b>  ${localize("→ Duty cycle often &lt; 1%", "→  占空比常常 &lt; 1%")}</div>

@@ -169,7 +169,7 @@
       <div class="device-stage">${deviceSVG()}<div class="ds-caption">${
         done === 0 ? localize("A bare board, waiting for power.", "一台还没上电的空板。") :
         done === total ? localize("All checks passed. Your device is ready to ship.", "全部通过 · 这台设备可以出货了。") :
-        `${localize("Installed", "已装上")} <b>${PARTS.filter(p => Q.state.done[p.ch]).map(p => p.label).join('、')}</b>`
+        `${localize("Installed", "已装上")} <b>${PARTS.filter(p => Q.state.done[p.ch]).map(p => p.label).join(localize(', ', '、'))}</b>`
       }</div></div>
 
       <div class="part-ledger">${PARTS.map(p => {

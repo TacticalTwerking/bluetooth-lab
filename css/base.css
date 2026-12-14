@@ -52,7 +52,7 @@ body::before{
 
 /* ── boot ── */
 #boot{
-  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;
   background:var(--paper);transition:opacity .6s ease,visibility .6s;
 }
 #boot.done{opacity:0;visibility:hidden}

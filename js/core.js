@@ -442,6 +442,7 @@
     const ch = chapters[idx];
     if (cleanupFn) { try { cleanupFn(); } catch (e) {} cleanupFn = null; }
     currentId = id;
+    $('#stage-footer').hidden = false;
 
     if (location.hash !== '#' + id && !opts.noHash) {
       history.replaceState(null, '', '#' + id);
@@ -631,6 +632,7 @@
   function goCampaign(opts) {
     if (cleanupFn) { try { cleanupFn(); } catch (e) {} cleanupFn = null; }
     currentId = 'campaign';
+    $('#stage-footer').hidden = true;
     Q_destroyToc();
     if (!opts || !opts.noHash) history.replaceState(null, '', '#campaign');
     const view = $('#chapter-view');
